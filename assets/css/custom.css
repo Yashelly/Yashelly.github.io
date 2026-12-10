@@ -11,6 +11,81 @@
   --nav-hover-color: #67e8f9;
 }
 
+.contact-form {
+  margin-bottom: 1.5rem;
+}
+.contact-fields,
+.rating-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.5rem;
+}
+.rating-fields {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.contact-form fieldset {
+  margin: 1.5rem 0;
+}
+.contact-form legend {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+.contact-field label {
+  display: block;
+  margin-bottom: 0.4rem;
+}
+.contact-field input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #64748b;
+  border-radius: 6px;
+  background: var(--background-color);
+  color: var(--default-color);
+}
+.contact-field input:focus-visible,
+.skill-card select:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+.contact-field input[aria-invalid="true"] {
+  border-color: #fda4af;
+}
+.field-error {
+  display: block;
+  min-height: 1.3em;
+  margin-top: 0.25rem;
+  color: #fda4af;
+  font-size: 0.9rem;
+}
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.contact-form .btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.contact-form .btn-outline {
+  background: transparent;
+  color: var(--accent-color);
+}
+.contact-result {
+  margin-bottom: 1.5rem;
+  overflow-wrap: anywhere;
+}
+.contact-result dd {
+  margin-bottom: 0.75rem;
+  white-space: pre-wrap;
+}
+@media (max-width: 575px) {
+  .contact-fields,
+  .rating-fields {
+    grid-template-columns: 1fr;
+  }
+}
+
 .progress-summary {
   margin-bottom: 1.5rem;
 }
