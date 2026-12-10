@@ -65,6 +65,7 @@
             <li><a href="resume.html">Resume</a></li>
             <li><a href="services.html">Services</a></li>
             <li><a href="portfolio.html">Portfolio</a></li>
+            <li><a href="progress.html">Progress</a></li>
             <li>
               <a href="contact.html" class="active" aria-current="page"
                 >Contact</a
@@ -87,6 +88,72 @@
       <section class="section">
         <div class="container">
           <div class="section-title"><h1>Contact</h1></div>
+          <form id="contact-form" class="cv-panel contact-form" novalidate>
+            <div class="contact-fields">
+              <div class="contact-field">
+                <label for="first-name">First name</label>
+                <input id="first-name" name="first-name" type="text" autocomplete="given-name"
+                  maxlength="200" required aria-describedby="first-name-error" />
+                <span id="first-name-error" class="field-error" aria-live="polite"></span>
+              </div>
+              <div class="contact-field">
+                <label for="last-name">Last name</label>
+                <input id="last-name" name="last-name" type="text" autocomplete="family-name"
+                  maxlength="200" required aria-describedby="last-name-error" />
+                <span id="last-name-error" class="field-error" aria-live="polite"></span>
+              </div>
+              <div class="contact-field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email"
+                  maxlength="254" required aria-describedby="email-error" />
+                <span id="email-error" class="field-error" aria-live="polite"></span>
+              </div>
+              <div class="contact-field">
+                <label for="phone">Phone number</label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel"
+                  maxlength="16" required aria-describedby="phone-error" />
+                <span id="phone-error" class="field-error" aria-live="polite"></span>
+              </div>
+              <div class="contact-field">
+                <label for="address">Address</label>
+                <input id="address" name="address" type="text" autocomplete="street-address"
+                  maxlength="200" required aria-describedby="address-error" />
+                <span id="address-error" class="field-error" aria-live="polite"></span>
+              </div>
+            </div>
+            <fieldset>
+              <legend>Rate the website from 1 to 10</legend>
+              <div class="rating-fields">
+                <div class="contact-field">
+                  <label for="rating-1">How clear is the website?</label>
+                  <input id="rating-1" name="rating-1" type="number" min="1" max="10" step="1"
+                    required aria-describedby="rating-1-error" />
+                  <span id="rating-1-error" class="field-error" aria-live="polite"></span>
+                </div>
+                <div class="contact-field">
+                  <label for="rating-2">How easy is navigation?</label>
+                  <input id="rating-2" name="rating-2" type="number" min="1" max="10" step="1"
+                    required aria-describedby="rating-2-error" />
+                  <span id="rating-2-error" class="field-error" aria-live="polite"></span>
+                </div>
+                <div class="contact-field">
+                  <label for="rating-3">How useful is the content?</label>
+                  <input id="rating-3" name="rating-3" type="number" min="1" max="10" step="1"
+                    required aria-describedby="rating-3-error" />
+                  <span id="rating-3-error" class="field-error" aria-live="polite"></span>
+                </div>
+              </div>
+            </fieldset>
+            <div class="form-actions">
+              <button id="submit-contact" class="btn" type="submit" disabled>Submit</button>
+              <button class="btn btn-outline" type="reset">Clear</button>
+            </div>
+          </form>
+          <section id="contact-result" class="cv-panel contact-result" aria-live="polite" hidden>
+            <h2>Submitted details</h2>
+            <dl id="contact-values"></dl>
+            <p id="rating-average"></p>
+          </section>
           <div class="cv-panel">
             <h2>Find my work</h2>
             <p>My public projects are available on GitHub.</p>
@@ -124,5 +191,6 @@
     <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
     <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
     <script src="assets/js/main.js"></script>
+    <script src="assets/js/custom.js"></script>
   </body>
 </html>
