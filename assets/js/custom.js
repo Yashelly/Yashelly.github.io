@@ -123,3 +123,140 @@ if (contactForm) {
 
   validateForm();
 }
+
+const skillBoard = document.querySelector(".skill-board");
+
+if (skillBoard) {
+  const skills = [
+    { name: "HTML", status: "Completed", xp: 50 },
+    { name: "CSS", status: "Completed", xp: 50 },
+    { name: "JavaScript", status: "In Progress", xp: 60 },
+    { name: "Python", status: "In Progress", xp: 60 },
+    { name: "SQL", status: "Planned", xp: 60 },
+    { name: "Git", status: "Planned", xp: 40 },
+    { name: "Docker", status: "Planned", xp: 40 },
+    { name: "MATLAB", status: "Planned", xp: 40 }
+  ];
+  const statuses = ["Planned", "In Progress", "Completed"];
+  const storageKey = "robertas-cv-skill-progress";
+
+  function restoreSkills() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey));
+      if (!Array.isArray(saved)) {
+        return;
+      }
+      for (const skill of skills) {
+        const previous = saved.find(function (item) {
+          return item && item.name === skill.name && statuses.includes(item.status);
+        });
+        if (previous) {
+          skill.status = previous.status;
+        }
+      }
+    } catch {
+      return;
+    }
+  }
+
+  function saveSkills() {
+    const notice = document.getElementById("storage-notice");
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(skills));
+      notice.hidden = true;
+    } catch {
+      notice.hidden = false;
+    }
+  }
+
+  function renderSkills() {
+    skillBoard.querySelectorAll(".skill-list").forEach(function (list) {
+      list.replaceChildren();
+    });
+    skills.forEach(function (skill, index) {
+      const card = document.createElement("article");
+      card.className = "skill-card";
+      const name = document.createElement("h3");
+      name.textContent = skill.name;
+      const points = document.createElement("p");
+      points.textContent = skill.xp + " XP";
+      const label = document.createElement("label");
+      label.htmlFor = "skill-status-" + index;
+      label.textContent = "Status";
+      const select = document.createElement("select");
+      select.id = label.htmlFor;
+      select.setAttribute("aria-label", skill.name + " status");
+      for (const status of statuses) {
+        const option = document.createElement("option");
+        option.value = status;
+        option.textContent = status;
+        select.append(option);
+      }
+      select.value = skill.status;
+      select.addEventListener("change", function () {
+        changeStatus(index, select.value);
+        document.getElementById("skill-status-" + index).focus({ preventScroll: true });
+      });
+      card.append(name, points, label, select);
+      const list = skillBoard.querySelector('[data-status="' + skill.status + '"]');
+      list.append(card);
+    });
+  }
+
+  function updateProgress() {
+    let xp = 0;
+    let completed = 0;
+    for (const skill of skills) {
+      if (skill.status === "Completed") {
+        xp += skill.xp;
+        completed++;
+      }
+    }
+    let level = 1;
+    let rank = "Beginner";
+    let start = 0;
+    let next = 50;
+    if (xp >= 300) {
+      level = 4;
+      rank = "Professional";
+    } else if (xp >= 150) {
+      level = 3;
+      rank = "Specialist";
+      start = 150;
+      next = 300;
+    } else if (xp >= 50) {
+      level = 2;
+      rank = "Trainee";
+      start = 50;
+      next = 150;
+    }
+    const progress = level === 4 ? 100 : (xp - start) / (next - start) * 100;
+    document.getElementById("total-xp").textContent = xp + " XP";
+    document.getElementById("current-level").textContent = level;
+    document.getElementById("current-rank").textContent = rank;
+    const bar = document.getElementById("xp-progress");
+    bar.value = progress;
+    bar.textContent = Math.round(progress) + "%";
+    document.getElementById("xp-details").textContent = level === 4
+      ? xp + " XP · highest level reached"
+      : xp + " XP · next level at " + next + " XP";
+    document.getElementById("total-skills").textContent = skills.length;
+    document.getElementById("completed-skills").textContent = completed;
+    document.getElementById("completion-rate").textContent =
+      Math.round(completed / skills.length * 100) + "%";
+  }
+
+  function changeStatus(index, status) {
+    if (!statuses.includes(status)) {
+      return;
+    }
+    skills[index].status = status;
+    renderSkills();
+    updateProgress();
+    saveSkills();
+  }
+
+  restoreSkills();
+  renderSkills();
+  updateProgress();
+}
