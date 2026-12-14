@@ -196,7 +196,7 @@
   animation: shape-turn 6s linear infinite;
 }
 .services-page .main {
-  background: linear-gradient(120deg, #101827, #1d3545, #262a4c, #101827);
+  background: linear-gradient(120deg, #101827, #176b80, #663399, #101827);
   background-size: 300% 300%;
   animation: service-gradient 16s ease infinite;
 }
