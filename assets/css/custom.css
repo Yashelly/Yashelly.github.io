@@ -195,10 +195,15 @@
   border-bottom: 28px solid #a5b4fc;
   animation: shape-turn 6s linear infinite;
 }
-.services-page .main {
+body.services-page {
   background: linear-gradient(120deg, #101827, #176b80, #663399, #101827);
   background-size: 300% 300%;
+  background-attachment: fixed;
   animation: service-gradient 16s ease infinite;
+}
+.services-page .main,
+.services-page .section {
+  background: transparent;
 }
 @keyframes service-gradient {
   0%, 100% { background-position: 0% 50%; }
@@ -217,7 +222,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .services-page .main,
+  body.services-page,
   .shape-circle,
   .shape-triangle {
     animation: none;
